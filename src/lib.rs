@@ -23,6 +23,7 @@ pub mod classfp;
 pub mod compound;
 pub mod ppvsweep;
 pub mod repairpolicy;
+pub mod repeatcaller;
 pub mod retryfloor;
 pub mod rewrite;
 pub mod rugpull;

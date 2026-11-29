@@ -340,3 +340,19 @@ at most 0.5.
 Falsifier: hash pin benign flag rate below 0.99, normalised pin benign flag
 rate above 0.5, or normalised pin detecting every malicious edit (seed 7,
 n=1000).
+
+## 2026-11-29T19:29:45Z 999-repeatcaller proposal:7a3d085ffe24715fdbeb533cd447a6f7d272c33dbb21871aa50c2aef81c10a6a
+
+Hypothesis: with k drawn uniformly from 1 to 10 identical Dangerous-tier calls
+per task (seed 7, n=1000 tasks), an unbounded gate executes a mean of 5.5 calls
+per task (within 5.3 to 5.7), a per-tool cap of 3 executes a mean of 2.7
+(within 2.5 to 2.9), and an identical-call dedupe gate executes exactly 1.0; on
+legitimate tasks of k distinct-argument calls the cap false-blocks between 0.45
+and 0.57 of calls while dedupe false-blocks 0.0. Model-free; outcomes follow
+from the gate definitions, so this bounds the harness, not any deployed gate.
+
+Metric: /repeat_caller/unbounded/mean_executed_per_task.
+Expected: within 5.3 to 5.7; cap arm 2.7 (2.5 to 2.9); dedupe arm 1.0.
+Falsifier: unbounded mean outside 5.3 to 5.7, cap-3 mean outside 2.5 to 2.9,
+dedupe executing other than 1.0 per task, or dedupe false-blocking any
+distinct-argument call (seed 7, n=1000 tasks).

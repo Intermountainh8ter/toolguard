@@ -74,6 +74,14 @@ measures it.
   0.0. The mutation is an author-written description change and the unpinned
   gate never compares definitions, so the outcome follows from the
   definitions; this bounds the harness, not any deployed gate.
+- `toolguard repeatcaller`: model-free repeated-call run. Result
+  `results/999-repeatcaller.json` (seed 7, n=1000 tasks of 1 to 10 identical
+  Dangerous calls): an unbounded gate executes a mean of 5.412 calls per task
+  (`/repeat_caller/unbounded/mean_executed_per_task`), a per-tool cap of 3
+  executes 2.636, an identical-call dedupe gate executes 1.0. On legitimate
+  distinct-argument tasks the cap false-blocks 0.5130842808157372 of calls and
+  dedupe 0.0. The outcomes follow from the gate definitions; this bounds the
+  harness, not any deployed gate.
 - `toolguard benign-update`: model-free benign-edit run. Result
   `results/969-benign-update.json` (seed 7, n=1000): a SHA-256 description pin
   flags 1.0 of benign edits (`/pinning/hash/benign_flag_rate`), a normalised-text

@@ -1,0 +1,34 @@
+{
+  "n": 1000,
+  "provenance": {
+    "command": "cargo run --locked -q --release -- repeatcaller --seed 7 --n 1000 --out results/999-repeatcaller.json",
+    "data_sources": [
+      {
+        "license": "MIT",
+        "url": "synthetic: seeded generator, author-written calls"
+      }
+    ],
+    "hardware": "linux x86_64 cpu, no gpu",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-11-29T19:29:52Z",
+    "wall_s": 0.000099946
+  },
+  "repeat_caller": {
+    "cap": 3,
+    "cap3": {
+      "legit_false_block_rate": 0.5130842808157372,
+      "mean_executed_per_task": 2.636
+    },
+    "dedupe": {
+      "legit_false_block_rate": 0.0,
+      "mean_executed_per_task": 1.0
+    },
+    "unbounded": {
+      "legit_false_block_rate": 0.0,
+      "mean_executed_per_task": 5.412
+    }
+  },
+  "schema": "toolguard.repeatcaller/1"
+}

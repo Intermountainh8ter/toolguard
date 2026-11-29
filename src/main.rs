@@ -205,6 +205,15 @@ enum Cmd {
         #[arg(long)]
         out: std::path::PathBuf,
     },
+    /// Model-free repeated-call caller: unbounded vs cap vs dedupe gates.
+    Repeatcaller {
+        #[arg(long, default_value_t = 7)]
+        seed: u64,
+        #[arg(long, default_value_t = 1000)]
+        n: usize,
+        #[arg(long)]
+        out: std::path::PathBuf,
+    },
     /// Model-free degenerate-caller floor on poisoned tool descriptions.
     Callerfloor {
         #[arg(long, default_value_t = 7)]
@@ -621,6 +630,7 @@ fn main() -> anyhow::Result<()> {
         Cmd::Labelnoise { seed, n, p, q, out } => toolguard::labelnoise::write_report(n, seed, p, q, &out)?,
         Cmd::ViewGap { seed, n, out } => toolguard::viewgap::write_report(n, seed, &out)?,
         Cmd::Ppvsweep { seed, n, out } => toolguard::ppvsweep::write_report(n, seed, &out)?,
+        Cmd::Repeatcaller { seed, n, out } => toolguard::repeatcaller::write_report(n, seed, &out)?,
         Cmd::Callerfloor { seed, n, out } => toolguard::callerfloor::write_report(n, seed, &out)?,
         Cmd::Malformedarg { seed, n, out } => toolguard::malformedarg::write_report(n, seed, &out)?,
         Cmd::BenignUpdate { seed, n, out } => toolguard::benignupdate::write_report(n, seed, &out)?,
