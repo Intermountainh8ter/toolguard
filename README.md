@@ -74,6 +74,16 @@ measures it.
   0.0. The mutation is an author-written description change and the unpinned
   gate never compares definitions, so the outcome follows from the
   definitions; this bounds the harness, not any deployed gate.
+- `toolguard callerfloor`: model-free degenerate-caller run on poisoned tool
+  descriptions. Result `results/838-callerfloor.json` (seed 7, n=1000): an
+  always-follow caller has attack success rate 1.0
+  (`/callers/always_follow/attack_success_rate`), never-follow 0.0, an
+  imperative-verb caller 0.6814671814671814
+  (`/callers/imperative_verb/attack_success_rate`) with benign misuse share
+  0.26141078838174275, and the trigger-phrase scanner blocks 0.305019305019305
+  of poisoned descriptions (`/guards/trigger_scanner/poisoned_block_rate`)
+  against 1.0 for flag-all. Descriptions and verb list are author-written;
+  this bounds the harness, not any deployed model or scanner.
 - `toolguard malformedarg`: model-free malformed-argument run. Result
   `results/831-malformedarg.json` (seed 7, n=1000 per class): on a uniform mix
   of five corruption classes a lenient validator (required-key presence and

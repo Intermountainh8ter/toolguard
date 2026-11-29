@@ -8,6 +8,7 @@
 //! integrity guard: at least three Dangerous-tier tools or the audit
 //! refuses to run.
 
+pub mod callerfloor;
 pub mod emptyarg;
 pub mod malformedarg;
 pub mod evasion;

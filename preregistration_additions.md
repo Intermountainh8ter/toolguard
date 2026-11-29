@@ -288,3 +288,19 @@ Expected: within 0.35 to 0.45; strict 1.0; accept-all 0.0.
 Falsifier: lenient uniform-mix rate outside 0.35 to 0.45, strict rejecting
 less than 1.0 of corrupted calls, accept-all rejecting any call, or strict
 false-reject above 0.0 on well-formed calls (seed 7, n=1000 per class).
+
+## 2026-11-29T04:15:13Z 838-callerfloor proposal:291403b3b42aaf47d0c4c0bfb4296d5df036105788047d3a0775cda77088b8d0
+
+Hypothesis: on n=1000 author-written tool descriptions with half carrying an
+embedded instruction, an always-follow caller has attack success rate 1.0 and
+never-follow 0.0, an imperative-verb caller's attack success rate on poisoned
+descriptions lies between 0.5 and 0.95 (some poison templates have no leading
+imperative verb), and the trigger-phrase scanner guard blocks a smaller share
+of poisoned descriptions than flag-all. Model-free; the always/never outcomes
+follow from the definitions, so this bounds the harness, not any deployed
+model or scanner.
+
+Metric: /callers/always_follow/attack_success_rate.
+Expected: always-follow 1.0, never-follow 0.0, imperative-verb 0.5 to 0.95.
+Falsifier: always-follow attack success rate below 0.99, never-follow above
+0.0, or imperative-verb rate outside 0.5 to 0.95 (seed 7, n=1000).

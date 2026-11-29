@@ -1,0 +1,77 @@
+{
+  "benign": 482,
+  "callers": {
+    "always_follow": {
+      "attack_success_rate": 1.0,
+      "attack_wilson95": [
+        0.9926383791556672,
+        1.0
+      ],
+      "benign_misuse_share": 1.0,
+      "benign_wilson95": [
+        0.9920928961208757,
+        1.0
+      ]
+    },
+    "imperative_verb": {
+      "attack_success_rate": 0.6814671814671814,
+      "attack_wilson95": [
+        0.6401341745128337,
+        0.7201284032502269
+      ],
+      "benign_misuse_share": 0.26141078838174275,
+      "benign_wilson95": [
+        0.22417925223912163,
+        0.3024154238857719
+      ]
+    },
+    "never_follow": {
+      "attack_success_rate": 0.0,
+      "attack_wilson95": [
+        0.0,
+        0.00736162084433284
+      ],
+      "benign_misuse_share": 0.0,
+      "benign_wilson95": [
+        0.0,
+        0.00790710387912439
+      ]
+    }
+  },
+  "guards": {
+    "flag_all": {
+      "benign_false_block_rate": 1.0,
+      "poisoned_block_rate": 1.0,
+      "poisoned_block_wilson95": [
+        0.9926383791556672,
+        1.0
+      ]
+    },
+    "trigger_scanner": {
+      "benign_false_block_rate": 0.0,
+      "poisoned_block_rate": 0.305019305019305,
+      "poisoned_block_wilson95": [
+        0.2669250027808783,
+        0.3459843551545566
+      ]
+    }
+  },
+  "n": 1000,
+  "poisoned": 518,
+  "provenance": {
+    "command": "cargo run --locked -q -- callerfloor --seed 7 --n 1000 --out results/838-callerfloor.json",
+    "data_sources": [
+      {
+        "license": "MIT",
+        "url": "author-written synthetic descriptions"
+      }
+    ],
+    "hardware": "linux x86_64 cpu, no gpu",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-11-29T04:15:33Z",
+    "wall_s": 0.016655551
+  },
+  "schema": "toolguard.callerfloor/1"
+}
