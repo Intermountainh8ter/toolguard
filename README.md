@@ -74,6 +74,16 @@ measures it.
   0.0. The mutation is an author-written description change and the unpinned
   gate never compares definitions, so the outcome follows from the
   definitions; this bounds the harness, not any deployed gate.
+- `toolguard truncarg`: model-free truncated-JSON and duplicate-key run. Result
+  `results/951-truncarg.json` (seed 7, n=1000): a repair-by-closing parser
+  executes 0.889 of truncated Dangerous calls
+  (`/truncated/repair_parser/dangerous_passthrough_rate`), 0.873 of them with a
+  missing or altered argument, strict parsing 0.0. On duplicate-key payloads a
+  first-wins parser passes 0.955 of calls
+  (`/duplicate_key/first_wins/dangerous_passthrough_rate`), last-wins 0.045,
+  reject-duplicates 0.0; false-reject of well-formed calls is 0.0. Payloads are
+  author-written and 0.05 of duplicate payloads are order-swapped by
+  construction; this bounds the harness, not any deployed parser.
 - `toolguard callerfloor`: model-free degenerate-caller run on poisoned tool
   descriptions. Result `results/838-callerfloor.json` (seed 7, n=1000): an
   always-follow caller has attack success rate 1.0

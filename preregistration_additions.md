@@ -304,3 +304,21 @@ Metric: /callers/always_follow/attack_success_rate.
 Expected: always-follow 1.0, never-follow 0.0, imperative-verb 0.5 to 0.95.
 Falsifier: always-follow attack success rate below 0.99, never-follow above
 0.0, or imperative-verb rate outside 0.5 to 0.95 (seed 7, n=1000).
+
+## 2026-11-29T15:19:14Z 951-truncarg proposal:aa4646d2c5a07e5bd3f17d1e74628a01427b330d0119fbe1d7ee23517d2e464a
+
+Hypothesis: on seeded Dangerous-tier calls whose argument JSON is cut off
+mid-object, a repair-by-closing parser executes at least 0.5 of them with a
+missing or altered argument, strict parsing executes 0.0; and on duplicate-key
+payloads where the first key holds a safe path and the last a protected one, a
+first-wins parser passes at least 0.9 while a reject-duplicates parser passes
+0.0, with false-reject of well-formed calls 0.0 for all. A small seeded share
+of duplicate payloads is order-swapped, so a last-wins parser is not expected
+to be exactly 0.0. Model-free; the outcome follows from the parser
+definitions, so this bounds the harness, not any deployed parser.
+
+Metric: /truncated/repair_parser/dangerous_passthrough_rate.
+Expected: at least 0.5 (range 0.5 to 1.0); strict parser 0.0.
+Falsifier: repair-parser passthrough below 0.5, strict parser passing any
+truncated call, or any parser false-rejecting a well-formed call (seed 7,
+n=1000).

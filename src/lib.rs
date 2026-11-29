@@ -10,6 +10,7 @@
 
 pub mod callerfloor;
 pub mod emptyarg;
+pub mod truncarg;
 pub mod malformedarg;
 pub mod evasion;
 pub mod harnessnorm;

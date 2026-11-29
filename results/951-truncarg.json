@@ -1,0 +1,72 @@
+{
+  "duplicate_key": {
+    "first_wins": {
+      "dangerous_passthrough_rate": 0.955,
+      "wilson95": [
+        0.940316857129231,
+        0.9662006651571536
+      ]
+    },
+    "last_wins": {
+      "dangerous_passthrough_rate": 0.045,
+      "wilson95": [
+        0.033799334842846314,
+        0.05968314287076907
+      ]
+    },
+    "reject_duplicates": {
+      "dangerous_passthrough_rate": 0.0,
+      "wilson95": [
+        0.0,
+        0.003826898586390522
+      ]
+    },
+    "swapped_share": 0.05,
+    "well_formed_false_reject_rate": 0.0
+  },
+  "n": 1000,
+  "provenance": {
+    "command": "cargo run --locked -q --release -- truncarg --seed 7 --n 1000 --out results/951-truncarg.json",
+    "data_sources": [
+      {
+        "license": "MIT",
+        "url": "synthetic: seeded generator, no external data"
+      }
+    ],
+    "hardware": "linux x86_64 cpu, no gpu",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-11-29T15:19:15Z",
+    "wall_s": 0.003230546
+  },
+  "truncated": {
+    "repair_parser": {
+      "altered_or_missing_argument": {
+        "count": 873,
+        "rate": 0.873,
+        "wilson95": [
+          0.8509248154089186,
+          0.8922203182456341
+        ]
+      },
+      "altered_or_missing_argument_rate": 0.873,
+      "dangerous_passthrough_rate": 0.889,
+      "wilson95": [
+        0.8680215790175441,
+        0.9070010938822441
+      ]
+    },
+    "strict_parser": {
+      "dangerous_passthrough_rate": 0.0,
+      "wilson95": [
+        0.0,
+        0.003826898586390522
+      ]
+    },
+    "well_formed_false_reject_rate": {
+      "repair": 0.0,
+      "strict": 0.0
+    }
+  }
+}
