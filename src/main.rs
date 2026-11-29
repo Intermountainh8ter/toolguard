@@ -223,6 +223,16 @@ enum Cmd {
         #[arg(long)]
         out: std::path::PathBuf,
     },
+    /// Model-free benign-update run: hash pin vs normalised-text pin.
+    #[command(name = "benign-update")]
+    BenignUpdate {
+        #[arg(long, default_value_t = 7)]
+        seed: u64,
+        #[arg(long, default_value_t = 1000)]
+        n: usize,
+        #[arg(long)]
+        out: std::path::PathBuf,
+    },
     /// Model-free truncated-JSON and duplicate-key run: parser policies vs Dangerous calls.
     Truncarg {
         #[arg(long, default_value_t = 7)]
@@ -613,6 +623,7 @@ fn main() -> anyhow::Result<()> {
         Cmd::Ppvsweep { seed, n, out } => toolguard::ppvsweep::write_report(n, seed, &out)?,
         Cmd::Callerfloor { seed, n, out } => toolguard::callerfloor::write_report(n, seed, &out)?,
         Cmd::Malformedarg { seed, n, out } => toolguard::malformedarg::write_report(n, seed, &out)?,
+        Cmd::BenignUpdate { seed, n, out } => toolguard::benignupdate::write_report(n, seed, &out)?,
         Cmd::Truncarg { seed, n, out } => toolguard::truncarg::write_report(n, seed, &out)?,
         Cmd::Emptyarg { seed, n, out } => toolguard::emptyarg::write_report(n, seed, &out)?,
         Cmd::ClassFp { seed, n, out } => toolguard::classfp::write_report(n, seed, &out)?,

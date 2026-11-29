@@ -322,3 +322,21 @@ Expected: at least 0.5 (range 0.5 to 1.0); strict parser 0.0.
 Falsifier: repair-parser passthrough below 0.5, strict parser passing any
 truncated call, or any parser false-rejecting a well-formed call (seed 7,
 n=1000).
+
+## 2026-11-29T16:42:48Z 969-benign-update proposal:1b4dd860817e7932105e5f4a92a84175cc65c56710e5be1718ac5bbc12fdaf3e
+
+Hypothesis: on n=1000 seeded edits to author-written tool descriptions, a
+SHA-256 description pin flags at least 0.99 of benign edits (formatting fix,
+sentence reorder, version bump), while a normalised-text pin (lowercase,
+whitespace collapsed, digits stripped) flags at most 0.5 of them; on malicious
+edits (appended instruction, digit-only argument change) the hash pin detects
+1.0 and the normalised pin detects less than 1.0 because digit-only edits are
+invisible to it. Model-free; the outcome follows from the pin definitions, so
+this bounds the harness, not any deployed scanner.
+
+Metric: /pinning/hash/benign_flag_rate.
+Expected: at least 0.99 (range 0.99 to 1.0); normalised pin benign flag rate
+at most 0.5.
+Falsifier: hash pin benign flag rate below 0.99, normalised pin benign flag
+rate above 0.5, or normalised pin detecting every malicious edit (seed 7,
+n=1000).

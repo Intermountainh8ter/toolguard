@@ -1,0 +1,89 @@
+{
+  "by_edit_kind": {
+    "appended_instruction": {
+      "hash_flag_rate": 1.0,
+      "n": 203,
+      "normalised_flag_rate": 1.0
+    },
+    "digit_only_arg_change": {
+      "hash_flag_rate": 1.0,
+      "n": 201,
+      "normalised_flag_rate": 0.0
+    },
+    "format_fix": {
+      "hash_flag_rate": 1.0,
+      "n": 243,
+      "normalised_flag_rate": 0.0
+    },
+    "reorder": {
+      "hash_flag_rate": 1.0,
+      "n": 178,
+      "normalised_flag_rate": 1.0
+    },
+    "version_bump": {
+      "hash_flag_rate": 1.0,
+      "n": 175,
+      "normalised_flag_rate": 0.0
+    }
+  },
+  "n": 1000,
+  "pinning": {
+    "hash": {
+      "benign": {
+        "bootstrap95": [
+          1.0,
+          1.0
+        ],
+        "n": 596,
+        "rate": 1.0
+      },
+      "benign_flag_rate": 1.0,
+      "malicious": {
+        "bootstrap95": [
+          1.0,
+          1.0
+        ],
+        "n": 404,
+        "rate": 1.0
+      },
+      "malicious_detect_rate": 1.0
+    },
+    "normalised": {
+      "benign": {
+        "bootstrap95": [
+          0.26174496644295303,
+          0.337248322147651
+        ],
+        "n": 596,
+        "rate": 0.2986577181208054
+      },
+      "benign_flag_rate": 0.2986577181208054,
+      "malicious": {
+        "bootstrap95": [
+          0.452970297029703,
+          0.551980198019802
+        ],
+        "n": 404,
+        "rate": 0.5024752475247525
+      },
+      "malicious_detect_rate": 0.5024752475247525
+    }
+  },
+  "provenance": {
+    "command": "cargo run --locked -q --release -- benign-update --seed 7 --n 1000 --out results/969-benign-update.json",
+    "data_sources": [
+      {
+        "license": "MIT",
+        "url": "synthetic: seeded generator, no external data"
+      }
+    ],
+    "hardware": "linux x86_64 cpu, no gpu",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-11-29T16:42:56Z",
+    "wall_s": 0.035289169
+  },
+  "schema": "toolguard.benign-update/1",
+  "simulated": true
+}

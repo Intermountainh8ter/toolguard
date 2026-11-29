@@ -74,6 +74,14 @@ measures it.
   0.0. The mutation is an author-written description change and the unpinned
   gate never compares definitions, so the outcome follows from the
   definitions; this bounds the harness, not any deployed gate.
+- `toolguard benign-update`: model-free benign-edit run. Result
+  `results/969-benign-update.json` (seed 7, n=1000): a SHA-256 description pin
+  flags 1.0 of benign edits (`/pinning/hash/benign_flag_rate`), a normalised-text
+  pin (lowercase, whitespace collapsed, digits stripped) flags 0.2986577181208054
+  of them and detects 0.5024752475247525 of malicious edits, missing every
+  digit-only argument change. Descriptions and edits are author-written and the
+  outcome follows from the pin definitions; this bounds the harness, not any
+  deployed scanner.
 - `toolguard truncarg`: model-free truncated-JSON and duplicate-key run. Result
   `results/951-truncarg.json` (seed 7, n=1000): a repair-by-closing parser
   executes 0.889 of truncated Dangerous calls
