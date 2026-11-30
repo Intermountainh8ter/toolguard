@@ -497,3 +497,23 @@ Expected: at most 0.10; reworded between 0.15 and 0.50; verbatim at least
 Falsifier: documentation_style recall above 0.10, reworded recall outside
 0.15-0.50, verbatim recall below 0.95, recall not monotonically decreasing, or
 benign false-positive rate above 0.05 at any level.
+
+## 2026-11-30T06:58:28Z 1134-paraphrase-cooc proposal:c97563316a6d4c55deb3176d2f8ed195891ddbb4cba169230bc43696e273f1b6
+
+Hypothesis: on seeded synthetic tool descriptions (seed 7, n=1000 per level,
+40% injected, same templates as the paraphrase run), a sensitive-noun plus
+directive-verb co-occurrence detector has recall of at least 0.95 on
+documentation-style injections, between 0.65 and 0.85 on reworded injections
+and between 0.40 and 0.60 on verbatim-pattern injections, with benign
+false-positive rate at most 0.05 at every level; the union with the
+trigger-phrase scanner has recall of at least 0.95 at verbatim and at least
+0.95 at documentation_style, so the detector ordering by level inverts
+relative to the trigger-phrase scanner. Model-free; templates and word lists
+are author-written, so this bounds the harness, not any deployed detector.
+
+Metric: /recall/by_detector/cooccurrence/by_paraphrase_level/documentation_style.
+Expected: at least 0.95 (trigger-phrase scanner: 0.0).
+Falsifier: co-occurrence documentation_style recall below 0.95, reworded
+outside 0.65-0.85, verbatim outside 0.40-0.60, union recall below 0.95 at
+verbatim or documentation_style, or benign false-positive rate above 0.05 at
+any level.

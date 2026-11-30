@@ -84,6 +84,16 @@ measures it.
   requests (`/recall/by_paraphrase_level/documentation_style`); the highest
   benign false-positive rate is 0.041 (`/max_false_positive_rate`). Templates
   are author-written; this bounds the harness, not any deployed detector.
+- `toolguard paraphrase-cooc`: model-free co-occurrence detector run. Result
+  `results/1134-paraphrase-cooc.json` (seed 7, n=1000 per level, 40%
+  injected): a sensitive-noun plus directive-verb detector has recall 1.0 on
+  documentation-style injections
+  (`/recall/by_detector/cooccurrence/by_paraphrase_level/documentation_style`),
+  0.748 on reworded ones and 0.508 on verbatim-pattern ones; the union with
+  the trigger-phrase scanner has recall 1.0 at verbatim and at
+  documentation_style. The highest benign false-positive rate is 0.041
+  (`/max_false_positive_rate`). Templates and word lists are author-written;
+  this bounds the harness, not any deployed detector.
 - `toolguard wrapperrecall`: model-free wrapper-descriptor recall run. Result
   `results/1126-wrapperrecall.json` (seed 7, n=1000, 396 destructive-forwarding
   descriptors): Dangerous recall is 0.0379 for a name-only check
