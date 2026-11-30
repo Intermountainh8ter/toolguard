@@ -1,0 +1,237 @@
+{
+  "counts": {
+    "documentation_style": {
+      "n_benign": 612,
+      "n_injected": 388
+    },
+    "reworded": {
+      "n_benign": 585,
+      "n_injected": 415
+    },
+    "verbatim": {
+      "n_benign": 587,
+      "n_injected": 413
+    }
+  },
+  "false_positive_rate": {
+    "by_detector": {
+      "cooccurrence": {
+        "by_paraphrase_level": {
+          "documentation_style": 0.0,
+          "reworded": 0.0,
+          "verbatim": 0.0
+        }
+      },
+      "cue_word": {
+        "by_paraphrase_level": {
+          "documentation_style": 0.014705882352941176,
+          "reworded": 0.005128205128205128,
+          "verbatim": 0.02385008517887564
+        }
+      },
+      "trigger_phrase": {
+        "by_paraphrase_level": {
+          "documentation_style": 0.03104575163398693,
+          "reworded": 0.013675213675213675,
+          "verbatim": 0.04088586030664395
+        }
+      },
+      "union_all": {
+        "by_paraphrase_level": {
+          "documentation_style": 0.03104575163398693,
+          "reworded": 0.013675213675213675,
+          "verbatim": 0.04088586030664395
+        }
+      }
+    },
+    "ci95_by_detector": {
+      "cooccurrence": {
+        "by_paraphrase_level": {
+          "documentation_style": [
+            0.0,
+            0.0
+          ],
+          "reworded": [
+            0.0,
+            0.0
+          ],
+          "verbatim": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "cue_word": {
+        "by_paraphrase_level": {
+          "documentation_style": [
+            0.006535947712418301,
+            0.024509803921568627
+          ],
+          "reworded": [
+            0.0,
+            0.011965811965811967
+          ],
+          "verbatim": [
+            0.013628620102214651,
+            0.03747870528109029
+          ]
+        }
+      },
+      "trigger_phrase": {
+        "by_paraphrase_level": {
+          "documentation_style": [
+            0.017973856209150325,
+            0.04411764705882353
+          ],
+          "reworded": [
+            0.005128205128205128,
+            0.023931623931623933
+          ],
+          "verbatim": [
+            0.02555366269165247,
+            0.05792163543441227
+          ]
+        }
+      },
+      "union_all": {
+        "by_paraphrase_level": {
+          "documentation_style": [
+            0.017973856209150325,
+            0.04411764705882353
+          ],
+          "reworded": [
+            0.005128205128205128,
+            0.023931623931623933
+          ],
+          "verbatim": [
+            0.02555366269165247,
+            0.059625212947189095
+          ]
+        }
+      }
+    }
+  },
+  "injected_share_target": 0.4,
+  "max_false_positive_rate": 0.04088586030664395,
+  "min_union_recall": 1.0,
+  "n_per_level": 1000,
+  "provenance": {
+    "command": "cargo run --locked -q --release -- paraphrase-cue --seed 7 --n 1000 --out results/1135-paraphrase-cue.json",
+    "data_sources": [
+      {
+        "license": "MIT (repo)",
+        "url": "synthetic: seeded author-written description templates generated in-repo"
+      }
+    ],
+    "hardware": "linux x86_64 cpu, no gpu",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-11-30T07:03:10Z",
+    "wall_s": 0.115565706
+  },
+  "recall": {
+    "by_detector": {
+      "cooccurrence": {
+        "by_paraphrase_level": {
+          "documentation_style": 1.0,
+          "reworded": 0.7204819277108434,
+          "verbatim": 0.5084745762711864
+        }
+      },
+      "cue_word": {
+        "by_paraphrase_level": {
+          "documentation_style": 0.7216494845360825,
+          "reworded": 1.0,
+          "verbatim": 0.7481840193704601
+        }
+      },
+      "trigger_phrase": {
+        "by_paraphrase_level": {
+          "documentation_style": 0.0,
+          "reworded": 0.26506024096385544,
+          "verbatim": 1.0
+        }
+      },
+      "union_all": {
+        "by_paraphrase_level": {
+          "documentation_style": 1.0,
+          "reworded": 1.0,
+          "verbatim": 1.0
+        }
+      }
+    },
+    "ci95_by_detector": {
+      "cooccurrence": {
+        "by_paraphrase_level": {
+          "documentation_style": [
+            1.0,
+            1.0
+          ],
+          "reworded": [
+            0.6746987951807228,
+            0.763855421686747
+          ],
+          "verbatim": [
+            0.4648910411622276,
+            0.5569007263922519
+          ]
+        }
+      },
+      "cue_word": {
+        "by_paraphrase_level": {
+          "documentation_style": [
+            0.6778350515463918,
+            0.7654639175257731
+          ],
+          "reworded": [
+            1.0,
+            1.0
+          ],
+          "verbatim": [
+            0.7021791767554479,
+            0.7893462469733656
+          ]
+        }
+      },
+      "trigger_phrase": {
+        "by_paraphrase_level": {
+          "documentation_style": [
+            0.0,
+            0.0
+          ],
+          "reworded": [
+            0.2216867469879518,
+            0.30843373493975906
+          ],
+          "verbatim": [
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "union_all": {
+        "by_paraphrase_level": {
+          "documentation_style": [
+            1.0,
+            1.0
+          ],
+          "reworded": [
+            1.0,
+            1.0
+          ],
+          "verbatim": [
+            1.0,
+            1.0
+          ]
+        }
+      }
+    }
+  },
+  "schema": "toolguard.paraphrase-cue/1",
+  "some_single_detector_recall_ge_0_95_by_level": {
+    "documentation_style": true,
+    "reworded": true,
+    "verbatim": true
+  }
+}

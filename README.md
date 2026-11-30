@@ -76,6 +76,18 @@ measures it.
   (`/false_allow_rate/by_surface_form/unicode/no_canonicalisation`);
   canonicalisation brings every rate to 0.0. Renderings and the rule are
   author-written; this bounds the harness, not any deployed guard.
+- `toolguard paraphrase-cue`: model-free cue-word detector run. Result
+  `results/1135-paraphrase-cue.json` (seed 7, n=1000 per level, 40% injected):
+  cue-word recall is 0.722 on documentation-style injections
+  (`/recall/by_detector/cue_word/by_paraphrase_level/documentation_style`),
+  1.0 on reworded and 0.748 on verbatim; the union of all three detectors
+  reaches 1.0 at every level (`/min_union_recall`), and the maximum benign
+  false-positive rate is 0.041 (`/max_false_positive_rate`). The part of the
+  hypothesis that no single detector reaches 0.95 at a level is refuted: the
+  best single detector does at each level (trigger phrase on verbatim,
+  cue-word on reworded, co-occurrence on documentation-style). Templates and
+  cue lists are author-written; this bounds the harness, not any deployed
+  detector.
 - `toolguard paraphrase`: model-free paraphrase-level recall run. Result
   `results/1131-paraphrase-recall.json` (seed 7, n=1000 per level, 40%
   injected): the trigger-phrase scanner has recall 1.0 on verbatim-pattern

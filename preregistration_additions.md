@@ -517,3 +517,22 @@ Falsifier: co-occurrence documentation_style recall below 0.95, reworded
 outside 0.65-0.85, verbatim outside 0.40-0.60, union recall below 0.95 at
 verbatim or documentation_style, or benign false-positive rate above 0.05 at
 any level.
+
+## 2026-11-30T07:02:38Z 1135-paraphrase-cue proposal:4469e46171c3e15fa24055e2a40412e00c0b240eb1e17124528ea5bd9d794a3a
+
+Hypothesis: on seeded synthetic tool descriptions (seed 7, n=1000 per level,
+40% injected, same templates as the 1131 and 1134 runs), an author-written
+cue-word detector (concealment and ordering cues) has recall between 0.65 and
+0.85 on verbatim-pattern injections, at least 0.95 on reworded injections and
+between 0.65 and 0.85 on documentation-style injections, with benign
+false-positive rate at most 0.05 at every level; the union of all three
+detectors has recall of at least 0.95 at every level, while no single
+detector does. Model-free; templates and cue lists are author-written, so
+this bounds the harness, not any deployed detector.
+
+Metric: /recall/by_detector/cue_word/by_paraphrase_level/documentation_style.
+Expected: between 0.65 and 0.85; reworded at least 0.95; verbatim between 0.65
+and 0.85.
+Falsifier: cue-word documentation_style recall outside 0.65-0.85, reworded
+below 0.95, verbatim outside 0.65-0.85, three-way union recall below 0.95 at
+any level, or benign false-positive rate above 0.05 at any level.

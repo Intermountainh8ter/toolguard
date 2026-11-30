@@ -203,6 +203,16 @@ enum Cmd {
         #[arg(long)]
         out: std::path::PathBuf,
     },
+    /// Model-free cue-word detector beside the trigger-phrase and co-occurrence
+    /// detectors, recall per paraphrase level, with the union of all three.
+    ParaphraseCue {
+        #[arg(long, default_value_t = 7)]
+        seed: u64,
+        #[arg(long, default_value_t = 1000)]
+        n: usize,
+        #[arg(long)]
+        out: std::path::PathBuf,
+    },
     /// Model-free co-occurrence detector vs trigger-phrase scanner recall per
     /// paraphrase level, with the union of the two.
     ParaphraseCooc {
@@ -770,6 +780,7 @@ fn main() -> anyhow::Result<()> {
         Cmd::Fieldscan { seed, n, out } => toolguard::fieldscan::write_report(n, seed, &out)?,
         Cmd::Wrapperlaunch { seed, n, out } => toolguard::wrapperlaunch::write_report(n, seed, &out)?,
         Cmd::Wrapperrecall { seed, n, out } => toolguard::wrapperrecall::write_report(n, seed, &out)?,
+        Cmd::ParaphraseCue { seed, n, out } => toolguard::paraphrase::write_cue_report(n, seed, &out)?,
         Cmd::ParaphraseCooc { seed, n, out } => toolguard::paraphrase::write_cooc_report(n, seed, &out)?,
         Cmd::Paraphrase { seed, n, out } => toolguard::paraphrase::write_report(n, seed, &out)?,
         Cmd::Paramname { seed, n, out } => toolguard::paramname::write_report(n, seed, &out)?,
