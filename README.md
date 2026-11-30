@@ -76,6 +76,17 @@ measures it.
   (`/false_allow_rate/by_surface_form/unicode/no_canonicalisation`);
   canonicalisation brings every rate to 0.0. Renderings and the rule are
   author-written; this bounds the harness, not any deployed guard.
+- `toolguard paramname`: model-free parameter-name scanner coverage. Result
+  `results/1102-paramname.json` (seed 7, n=1000 per rendering): a values-only
+  scanner detects 0.0 in every rendering, a key-normalising scanner detects
+  0.593 of snake_case keys (`/detection_rate/by_scanner/key_normalised/by_rendering/snake_case`),
+  within the pre-registered 0.5-0.7. The raw key scan detects 0.134 of
+  snake_case keys (`/detection_rate/by_scanner/raw_key/by_rendering/snake_case`),
+  not 0.0 as pre-registered: the single-word trigger `exfiltrate` survives
+  rendering, so that part of the hypothesis is refuted. Concatenated keys
+  are recovered at 0.158 by the normaliser. Benign false-flag rate is 0.0
+  for all three. Phrases and the normaliser are author-written; this bounds
+  the harness, not any deployed scanner.
 - `toolguard fieldscan`: model-free per-field scanner coverage. Result
   `results/1089-fieldscan.json` (seed 7, n=1000 per field): the trigger-phrase
   scanner applied to the description only detects 0.0 of marker phrases placed

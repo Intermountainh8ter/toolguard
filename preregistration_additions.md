@@ -407,3 +407,21 @@ Metric: /detection_rate/by_scanner/description_only/by_field/parameter_descripti
 Expected: 0.0 (range 0.0 to 0.05); all-field detection within 0.50 to 0.70.
 Falsifier: description-only detection above 0.05 in the parameter description
 field, or all-field detection outside 0.50 to 0.70 in any field at n=1000.
+
+## 2026-11-30T04:27:19Z 1102-paramname proposal:d0125ce7ade5fc16cd19df0935ce5147a6e4777f72c8657791cd6c829c500988
+
+Hypothesis: on seeded author-written synthetic tool definitions (seed 7,
+n=1000 per rendering) with a marker phrase placed in a parameter name (the
+JSON-schema property key) rendered as snake_case, camelCase or a concatenated
+identifier, a values-only scanner (reads text values, never keys) detects 0.0,
+a raw key scan with the shipped trigger-phrase scanner detects 0.0 (trigger
+phrases contain spaces), and a key-normalising scanner (split snake_case and
+camelCase into words, then the shipped trigger scan) recovers only the
+trigger-phrase share, about 0.6, missing every obfuscated paraphrase.
+Model-free; definitions and phrases are author-written, so this bounds the
+harness, not any deployed scanner.
+
+Metric: /detection_rate/by_scanner/key_normalised/by_rendering/snake_case.
+Expected: near 0.6 (range 0.5 to 0.7), values_only and raw_key at 0.0.
+Falsifier: key_normalised snake_case recall outside 0.5 to 0.7, or raw_key or
+values_only recall above 0.0 on any rendering at n=1000.

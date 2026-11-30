@@ -16,6 +16,7 @@ pub mod truncarg;
 pub mod malformedarg;
 pub mod evasion;
 pub mod fieldscan;
+pub mod paramname;
 pub mod harnessnorm;
 pub mod importers;
 pub mod labelnoise;
