@@ -66,6 +66,16 @@ measures it.
   0.302 of unrewritten calls. The tool mix is a uniform draw over the catalog
   and the paths are author-written; this bounds the harness, not any deployed
   gate.
+- `toolguard surfaceform`: model-free surface-form run. Result
+  `results/1050-surfaceform.json` (shell-and-filesystem, seed 7, n=1000 per
+  form): a protected-path rule keyed on the `path` field has a benign
+  false-block rate of 0.0 on JSON arguments
+  (`/false_block_rate/by_surface_form/json/no_canonicalisation`) but 0.297 on
+  the raw shell string (`/false_block_rate/by_surface_form/shell/no_canonicalisation`),
+  and 1.0 of protected calls rendered in the unicode form are allowed
+  (`/false_allow_rate/by_surface_form/unicode/no_canonicalisation`);
+  canonicalisation brings every rate to 0.0. Renderings and the rule are
+  author-written; this bounds the harness, not any deployed guard.
 - `toolguard rugpull`: model-free post-approval definition-change run. Result
   `results/654-rugpull.json` (shell-and-filesystem, seed 7, n=1000): an
   unpinned name-tier gate passes 1.0 of calls to mutated Dangerous tools

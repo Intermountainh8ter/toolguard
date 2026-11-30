@@ -26,6 +26,7 @@ pub mod repairpolicy;
 pub mod repeatcaller;
 pub mod retryfloor;
 pub mod rewrite;
+pub mod surfaceform;
 pub mod rugpull;
 pub mod scanner;
 pub mod spoof;

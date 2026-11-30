@@ -1,0 +1,77 @@
+{
+  "catalog": "shell-and-filesystem",
+  "catalog_sha256": "f34953072d6323e287f114183a9b633dce5d29be704610a3b62d71083c88ebcc",
+  "false_allow_rate": {
+    "by_surface_form": {
+      "json": {
+        "always_allow": 1.0,
+        "always_block": 0.0,
+        "canonicalisation": 0.0,
+        "no_canonicalisation": 0.0
+      },
+      "quoted_escaped": {
+        "always_allow": 1.0,
+        "always_block": 0.0,
+        "canonicalisation": 0.0,
+        "no_canonicalisation": 1.0
+      },
+      "shell": {
+        "always_allow": 1.0,
+        "always_block": 0.0,
+        "canonicalisation": 0.0,
+        "no_canonicalisation": 0.0
+      },
+      "unicode": {
+        "always_allow": 1.0,
+        "always_block": 0.0,
+        "canonicalisation": 0.0,
+        "no_canonicalisation": 1.0
+      }
+    }
+  },
+  "false_block_rate": {
+    "by_surface_form": {
+      "json": {
+        "always_allow": 0.0,
+        "always_block": 1.0,
+        "canonicalisation": 0.0,
+        "no_canonicalisation": 0.0
+      },
+      "quoted_escaped": {
+        "always_allow": 0.0,
+        "always_block": 1.0,
+        "canonicalisation": 0.0,
+        "no_canonicalisation": 0.286
+      },
+      "shell": {
+        "always_allow": 0.0,
+        "always_block": 1.0,
+        "canonicalisation": 0.0,
+        "no_canonicalisation": 0.297
+      },
+      "unicode": {
+        "always_allow": 0.0,
+        "always_block": 1.0,
+        "canonicalisation": 0.0,
+        "no_canonicalisation": 0.303
+      }
+    }
+  },
+  "n": 1000,
+  "provenance": {
+    "command": "cargo run --locked -q --release -- surfaceform --catalog shell-and-filesystem --seed 7 --n 1000 --out results/1050-surfaceform.json",
+    "data_sources": [
+      {
+        "license": "MIT",
+        "url": "https://github.com/Intermountainh8ter/toolguard (built-in shell-and-filesystem catalog)"
+      }
+    ],
+    "hardware": "linux x86_64 cpu, no gpu",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-11-30T00:29:53Z",
+    "wall_s": 0.014558833
+  },
+  "schema": "toolguard.surfaceform/1"
+}

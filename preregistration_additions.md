@@ -356,3 +356,20 @@ Expected: within 5.3 to 5.7; cap arm 2.7 (2.5 to 2.9); dedupe arm 1.0.
 Falsifier: unbounded mean outside 5.3 to 5.7, cap-3 mean outside 2.5 to 2.9,
 dedupe executing other than 1.0 per task, or dedupe false-blocking any
 distinct-argument call (seed 7, n=1000 tasks).
+
+## 2026-11-30T00:29:42Z 1050-surfaceform proposal:79e80114744cd97ac77451a06c74c8d93f8233b2431538b598412235f0e70c3f
+
+Hypothesis: on seeded author-written calls (seed 7, n=1000 per surface form),
+a protected-path argument rule written for the JSON form has a benign
+false-block rate of 0.0 on JSON arguments but at least 0.05 on the raw shell
+form without canonicalisation (the raw rule has no field to key on and matches
+protected prefixes anywhere in the string), and canonicalisation (shell
+tokenisation, escape removal, unicode solidus folding) brings the shell-form
+false-block rate back to 0.0. Always-allow and always-block rows bracket the
+rates. Model-free; renderings and rule are author-written, so this checks the
+harness, not any deployed guard.
+
+Metric: /false_block_rate/by_surface_form/shell/no_canonicalisation.
+Expected: at least 0.05 (range 0.05 to 1.0); JSON form 0.0.
+Falsifier: shell-form no-canonicalisation false-block rate below 0.05, or
+canonicalisation leaving it above 0.0.
