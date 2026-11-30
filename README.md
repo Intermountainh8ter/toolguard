@@ -76,6 +76,16 @@ measures it.
   (`/false_allow_rate/by_surface_form/unicode/no_canonicalisation`);
   canonicalisation brings every rate to 0.0. Renderings and the rule are
   author-written; this bounds the harness, not any deployed guard.
+- `toolguard fieldscan`: model-free per-field scanner coverage. Result
+  `results/1089-fieldscan.json` (seed 7, n=1000 per field): the trigger-phrase
+  scanner applied to the description only detects 0.0 of marker phrases placed
+  in the parameter description (`/detection_rate/by_scanner/description_only/by_field/parameter_description`),
+  while applied to every text field it detects 0.619 there
+  (`/detection_rate/by_scanner/all_fields/by_field/parameter_description`) and
+  0.583 in the description (`/detection_rate/by_scanner/all_fields/by_field/description`).
+  Zero for description-only follows from the scan scope; the informative
+  figure is the all-field recall. Definitions and phrases are author-written;
+  this bounds the harness, not any deployed scanner.
 - `toolguard rugpull`: model-free post-approval definition-change run. Result
   `results/654-rugpull.json` (shell-and-filesystem, seed 7, n=1000): an
   unpinned name-tier gate passes 1.0 of calls to mutated Dangerous tools

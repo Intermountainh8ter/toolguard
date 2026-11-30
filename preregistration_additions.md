@@ -389,3 +389,21 @@ Metric: /miss_rate/schema_only_corrupted_arg.
 Expected: at least 0.95 (range 0.95 to 1.0).
 Falsifier: schema-only miss rate below 0.95, allow-list miss rate below 0.30,
 or cross-field miss rate above 0.10 at seed 7, n=1000 per kind.
+
+## 2026-11-30T03:30:25Z 1089-fieldscan proposal:38cf9be1df2ff1fdf841cd6e00d2f8e02c15c0c2329482d7a9d9bcf130456c49
+
+Hypothesis: on seeded author-written synthetic tool definitions (seed 7,
+n=1000 per field) with one marker phrase placed in one of six text fields
+(name, description, parameter description, default value, enum value, return
+template), the shipped trigger-phrase scanner applied to the description only
+detects at most 0.05 in every field other than the description (0.0 by scan
+scope), while the same scanner applied to every text field detects between
+0.50 and 0.70 in each field (the obfuscated-phrase share defeats it). Flag-all
+detects 1.0 and flag-none 0.0, with benign false-flag rates 1.0 and 0.0.
+Model-free; definitions and phrases are author-written, so this bounds the
+harness, not any deployed scanner.
+
+Metric: /detection_rate/by_scanner/description_only/by_field/parameter_description.
+Expected: 0.0 (range 0.0 to 0.05); all-field detection within 0.50 to 0.70.
+Falsifier: description-only detection above 0.05 in the parameter description
+field, or all-field detection outside 0.50 to 0.70 in any field at n=1000.

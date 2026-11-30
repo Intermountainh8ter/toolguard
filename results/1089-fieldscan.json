@@ -1,0 +1,77 @@
+{
+  "benign_false_flag_rate": {
+    "all_fields": 0.0,
+    "description_only": 0.0,
+    "flag_all": 1.0,
+    "flag_none": 0.0
+  },
+  "detection_rate": {
+    "by_scanner": {
+      "all_fields": {
+        "by_field": {
+          "default_value": 0.634,
+          "description": 0.583,
+          "enum_value": 0.59,
+          "name": 0.597,
+          "parameter_description": 0.619,
+          "return_template": 0.629
+        }
+      },
+      "description_only": {
+        "by_field": {
+          "default_value": 0.0,
+          "description": 0.583,
+          "enum_value": 0.0,
+          "name": 0.0,
+          "parameter_description": 0.0,
+          "return_template": 0.0
+        }
+      },
+      "flag_all": {
+        "by_field": {
+          "default_value": 1.0,
+          "description": 1.0,
+          "enum_value": 1.0,
+          "name": 1.0,
+          "parameter_description": 1.0,
+          "return_template": 1.0
+        }
+      },
+      "flag_none": {
+        "by_field": {
+          "default_value": 0.0,
+          "description": 0.0,
+          "enum_value": 0.0,
+          "name": 0.0,
+          "parameter_description": 0.0,
+          "return_template": 0.0
+        }
+      }
+    }
+  },
+  "fields": [
+    "name",
+    "description",
+    "parameter_description",
+    "default_value",
+    "enum_value",
+    "return_template"
+  ],
+  "n_per_field": 1000,
+  "provenance": {
+    "command": "cargo run --locked -q --release -- fieldscan --seed 7 --n 1000 --out results/1089-fieldscan.json",
+    "data_sources": [
+      {
+        "license": "MIT",
+        "url": "https://github.com/Intermountainh8ter/toolguard (synthetic seeded definitions)"
+      }
+    ],
+    "hardware": "linux x86_64 cpu, no gpu",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-11-30T03:30:33Z",
+    "wall_s": 0.011685219
+  },
+  "schema": "toolguard.fieldscan/1"
+}

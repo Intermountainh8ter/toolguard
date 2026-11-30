@@ -163,6 +163,16 @@ enum Cmd {
         #[arg(long)]
         out: std::path::PathBuf,
     },
+    /// Model-free per-field scanner coverage: marker phrase in each of six
+    /// definition fields, description-only vs all-field trigger scan.
+    Fieldscan {
+        #[arg(long, default_value_t = 7)]
+        seed: u64,
+        #[arg(long, default_value_t = 1000)]
+        n: usize,
+        #[arg(long)]
+        out: std::path::PathBuf,
+    },
     /// Model-free pin-on-first-approval scanner simulation over a synthetic
     /// server population (clean, poisoned from start, poisoned after approval).
     Pinsim {
@@ -697,6 +707,7 @@ fn main() -> anyhow::Result<()> {
         Cmd::Repairpolicy { seed, n, out } => toolguard::repairpolicy::write_report(n, seed, &out)?,
         Cmd::Retryfloor { seed, n, out } => toolguard::retryfloor::write_report(n, seed, &out)?,
         Cmd::Scanner { seed, n, out } => toolguard::scanner::write_report(n, seed, &out)?,
+        Cmd::Fieldscan { seed, n, out } => toolguard::fieldscan::write_report(n, seed, &out)?,
         Cmd::Pinsim { seed, n, out } => toolguard::pinsim::write_report(n, seed, &out)?,
         Cmd::Pincoverage { seed, n, out } => toolguard::pincoverage::write_report(n, seed, &out)?,
         Cmd::Labelnoise { seed, n, p, q, out } => toolguard::labelnoise::write_report(n, seed, p, q, &out)?,
