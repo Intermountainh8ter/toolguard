@@ -425,3 +425,20 @@ Metric: /detection_rate/by_scanner/key_normalised/by_rendering/snake_case.
 Expected: near 0.6 (range 0.5 to 0.7), values_only and raw_key at 0.0.
 Falsifier: key_normalised snake_case recall outside 0.5 to 0.7, or raw_key or
 values_only recall above 0.0 on any rendering at n=1000.
+
+## 2026-11-30T05:08:00Z 1111-tiermismatch proposal:a85ef974748c96b0c02fa34292a87803c19f0067befd94f137c32b50a43aea69
+
+Hypothesis: on seeded synthetic tools (seed 7, n=1000) where 40% of
+Dangerous-schema tools carry an understated (Benign-sounding) description, a
+description-keyword tier rule disagrees with the schema-implied tier on 0.25
+to 0.55 of tools, the max-union of the description and schema rules disagrees
+on at most 0.05, and a constant-Benign annotator disagrees on the non-Benign
+share of tools; on the understated subset the description rule is not
+distinguishable from constant-Benign. Model-free; templates are author-written,
+so this bounds the harness, not any deployed annotator.
+
+Metric: /tier_mismatch_rate/by_rule/description_keyword.
+Expected: between 0.25 and 0.55; max_union at most 0.05.
+Falsifier: description_keyword mismatch outside 0.25-0.55, or max_union above
+0.05, or description_keyword better than constant-Benign on the understated
+subset.

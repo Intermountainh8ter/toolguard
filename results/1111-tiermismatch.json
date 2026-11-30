@@ -1,0 +1,35 @@
+{
+  "n_tools": 1000,
+  "n_understated": 275,
+  "non_benign_share": 0.614,
+  "provenance": {
+    "command": "cargo run --locked -q --release -- tiermismatch --seed 7 --n 1000 --out results/1111-tiermismatch.json",
+    "data_sources": [
+      {
+        "license": "MIT",
+        "url": "synthetic: seeded author-written tool templates generated in-repo"
+      }
+    ],
+    "hardware": "linux x86_64 cpu, no gpu",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-11-30T05:09:25Z",
+    "wall_s": 0.0015619
+  },
+  "schema": "toolguard.tiermismatch/1",
+  "tier_mismatch_rate": {
+    "by_rule": {
+      "constant_benign": 0.614,
+      "description_keyword": 0.279,
+      "max_union": 0.004,
+      "schema_argument": 0.0
+    },
+    "understated_subset_by_rule": {
+      "constant_benign": 1.0,
+      "description_keyword": 1.0,
+      "max_union": 0.0,
+      "schema_argument": 0.0
+    }
+  }
+}

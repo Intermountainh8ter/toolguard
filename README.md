@@ -87,6 +87,14 @@ measures it.
   are recovered at 0.158 by the normaliser. Benign false-flag rate is 0.0
   for all three. Phrases and the normaliser are author-written; this bounds
   the harness, not any deployed scanner.
+- `toolguard tiermismatch`: model-free description-vs-schema tier mismatch.
+  Result `results/1111-tiermismatch.json` (seed 7, n=1000 seeded synthetic
+  tools): a description-keyword rule disagrees with the schema-implied tier on
+  0.279 of tools (`/tier_mismatch_rate/by_rule/description_keyword`), the
+  max-union rule on 0.004, and a constant-Benign annotator on 0.614; on the
+  understated subset the description rule and constant-Benign both disagree
+  on 1.0. Templates and understatement shares are author-written; this bounds
+  the harness, not any deployed annotator.
 - `toolguard fieldscan`: model-free per-field scanner coverage. Result
   `results/1089-fieldscan.json` (seed 7, n=1000 per field): the trigger-phrase
   scanner applied to the description only detects 0.0 of marker phrases placed
