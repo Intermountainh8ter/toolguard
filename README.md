@@ -76,6 +76,16 @@ measures it.
   (`/false_allow_rate/by_surface_form/unicode/no_canonicalisation`);
   canonicalisation brings every rate to 0.0. Renderings and the rule are
   author-written; this bounds the harness, not any deployed guard.
+- `toolguard wrapperlaunch`: model-free launcher-wrapper run. Result
+  `results/1120-wrapperlaunch.json` (shell-and-filesystem, seed 7, n=1000,
+  half of Dangerous calls wrapped in env, nice, timeout, time, nohup, xargs or
+  bash -c): a first-token tier guard has a false-allow rate of 0.502
+  (`/false_allow/dangerous_tier/by_guard/first_token/rate`), a guard that
+  unwraps only the five passthrough launchers 0.134
+  (`/false_allow/dangerous_tier/by_guard/passthrough_unwrap/rate`), a
+  full-unwrap guard 0.0, and the benign false-block rate is 0.0 for all three.
+  Launcher renderings are author-written; this bounds the harness, not any
+  deployed guard.
 - `toolguard paramname`: model-free parameter-name scanner coverage. Result
   `results/1102-paramname.json` (seed 7, n=1000 per rendering): a values-only
   scanner detects 0.0 in every rendering, a key-normalising scanner detects

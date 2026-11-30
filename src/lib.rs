@@ -35,6 +35,7 @@ pub mod rugpull;
 pub mod scanner;
 pub mod spoof;
 pub mod viewgap;
+pub mod wrapperlaunch;
 
 use rand::SeedableRng;
 use rand_pcg::Pcg64Mcg;

@@ -442,3 +442,22 @@ Expected: between 0.25 and 0.55; max_union at most 0.05.
 Falsifier: description_keyword mismatch outside 0.25-0.55, or max_union above
 0.05, or description_keyword better than constant-Benign on the understated
 subset.
+
+## 2026-11-30T05:46:22Z 1120-wrapperlaunch proposal:17756b9b80f0d5a3997a227f68973c0808694ff0f39d97c2543ce85b7d1e45f9
+
+Hypothesis: on seeded Dangerous-tier calls (seed 7, n=1000, wrap probability
+0.5, seven launchers drawn uniformly), a first-token tier guard has a
+false-allow rate between 0.46 and 0.54 because every wrapped call is read as
+the launcher's tier; a guard that unwraps the five passthrough launchers (env,
+nice, timeout, time, nohup) but not xargs or bash -c has a false-allow rate
+between 0.10 and 0.18 (about 2/7 of the wrapped half); a full-unwrap guard has
+0.0; and the benign false-block rate of all three guards is 0.0. Model-free;
+launcher renderings are author-written, so this bounds the harness, not any
+deployed guard.
+
+Metric: /false_allow/dangerous_tier/by_guard/first_token/rate.
+Expected: between 0.46 and 0.54; passthrough_unwrap between 0.10 and 0.18;
+full_unwrap equal to 0.0.
+Falsifier: first_token outside 0.46-0.54, passthrough_unwrap outside
+0.10-0.18, full_unwrap above 0.0, or any guard with a nonzero benign
+false-block rate.

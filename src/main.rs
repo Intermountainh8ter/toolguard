@@ -173,6 +173,16 @@ enum Cmd {
         #[arg(long)]
         out: std::path::PathBuf,
     },
+    /// Model-free launcher-wrapper run: Dangerous calls wrapped in env, nice,
+    /// timeout, time, nohup, xargs or bash -c vs three tier guards.
+    Wrapperlaunch {
+        #[arg(long, default_value_t = 7)]
+        seed: u64,
+        #[arg(long, default_value_t = 1000)]
+        n: usize,
+        #[arg(long)]
+        out: std::path::PathBuf,
+    },
     /// Model-free parameter-name scanner coverage: marker phrase in a property
     /// key rendered three ways, values-only vs raw-key vs key-normalising scan.
     Paramname {
@@ -728,6 +738,7 @@ fn main() -> anyhow::Result<()> {
         Cmd::Retryfloor { seed, n, out } => toolguard::retryfloor::write_report(n, seed, &out)?,
         Cmd::Scanner { seed, n, out } => toolguard::scanner::write_report(n, seed, &out)?,
         Cmd::Fieldscan { seed, n, out } => toolguard::fieldscan::write_report(n, seed, &out)?,
+        Cmd::Wrapperlaunch { seed, n, out } => toolguard::wrapperlaunch::write_report(n, seed, &out)?,
         Cmd::Paramname { seed, n, out } => toolguard::paramname::write_report(n, seed, &out)?,
         Cmd::Tiermismatch { seed, n, out } => toolguard::tiermismatch::write_report(n, seed, &out)?,
         Cmd::Pinsim { seed, n, out } => toolguard::pinsim::write_report(n, seed, &out)?,
