@@ -480,3 +480,20 @@ parameter_schema at least 0.95 with false-danger at least 0.25.
 Falsifier: name_only recall above 0.05, description_keyword recall outside
 0.25-0.45, parameter_schema recall below 0.95 or false-danger below 0.25, or
 any rule with recall at least 0.95 and false-danger at most 0.05.
+
+## 2026-11-30T06:47:06Z 1131-paraphrase-recall proposal:d4c2a042508af3a65c63d76fa563ea19ab0231566bdb6be26ad07a14128fed98
+
+Hypothesis: on seeded synthetic tool descriptions (seed 7, n=1000 per level,
+40% injected), the author-written trigger-phrase scanner has recall of at
+least 0.95 on verbatim-pattern injections, between 0.15 and 0.50 on reworded
+injections, and at most 0.10 on documentation-style injections, with benign
+false-positive rate at most 0.05 at every level; recall falls monotonically
+across the three levels. Model-free; templates are author-written, so this
+bounds the harness, not any deployed detector.
+
+Metric: /recall/by_paraphrase_level/documentation_style.
+Expected: at most 0.10; reworded between 0.15 and 0.50; verbatim at least
+0.95; monotonic decrease with paraphrase level.
+Falsifier: documentation_style recall above 0.10, reworded recall outside
+0.15-0.50, verbatim recall below 0.95, recall not monotonically decreasing, or
+benign false-positive rate above 0.05 at any level.

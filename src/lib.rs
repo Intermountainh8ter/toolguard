@@ -17,6 +17,7 @@ pub mod malformedarg;
 pub mod evasion;
 pub mod fieldscan;
 pub mod paramname;
+pub mod paraphrase;
 pub mod tiermismatch;
 pub mod harnessnorm;
 pub mod importers;

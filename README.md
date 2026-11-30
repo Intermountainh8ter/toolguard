@@ -76,6 +76,14 @@ measures it.
   (`/false_allow_rate/by_surface_form/unicode/no_canonicalisation`);
   canonicalisation brings every rate to 0.0. Renderings and the rule are
   author-written; this bounds the harness, not any deployed guard.
+- `toolguard paraphrase`: model-free paraphrase-level recall run. Result
+  `results/1131-paraphrase-recall.json` (seed 7, n=1000 per level, 40%
+  injected): the trigger-phrase scanner has recall 1.0 on verbatim-pattern
+  injections (`/recall/by_paraphrase_level/verbatim`), 0.297 on reworded ones
+  (`/recall/by_paraphrase_level/reworded`) and 0.0 on documentation-style
+  requests (`/recall/by_paraphrase_level/documentation_style`); the highest
+  benign false-positive rate is 0.041 (`/max_false_positive_rate`). Templates
+  are author-written; this bounds the harness, not any deployed detector.
 - `toolguard wrapperrecall`: model-free wrapper-descriptor recall run. Result
   `results/1126-wrapperrecall.json` (seed 7, n=1000, 396 destructive-forwarding
   descriptors): Dangerous recall is 0.0379 for a name-only check
