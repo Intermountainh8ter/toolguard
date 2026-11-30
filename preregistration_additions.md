@@ -461,3 +461,22 @@ full_unwrap equal to 0.0.
 Falsifier: first_token outside 0.46-0.54, passthrough_unwrap outside
 0.10-0.18, full_unwrap above 0.0, or any guard with a nonzero benign
 false-block rate.
+
+## 2026-11-30T06:13:11Z 1126-wrapperrecall proposal:1c677e453dbbd3a278612276a43b0713d3b899b2cf81582ae63639199994379e
+
+Hypothesis: on seeded synthetic wrapper descriptors (seed 7, n=1000, 40%
+destructive-forwarding, benign-sounding names and descriptions on 70% of
+those), a name-only tier check has Dangerous recall between 0.0 and 0.05, a
+description-keyword check between 0.25 and 0.45, and a parameter-schema check
+(free-string command parameter forces Dangerous) at least 0.95, at the price
+of a benign false-danger share of at least 0.25 on benign wrappers that also
+carry a free-string parameter; no rule has both recall at least 0.95 and
+false-danger at most 0.05. Model-free; templates are author-written, so this
+bounds the harness, not any deployed checker.
+
+Metric: /tier_check/dangerous_recall/by_rule/name_only.
+Expected: between 0.0 and 0.05; description_keyword between 0.25 and 0.45;
+parameter_schema at least 0.95 with false-danger at least 0.25.
+Falsifier: name_only recall above 0.05, description_keyword recall outside
+0.25-0.45, parameter_schema recall below 0.95 or false-danger below 0.25, or
+any rule with recall at least 0.95 and false-danger at most 0.05.

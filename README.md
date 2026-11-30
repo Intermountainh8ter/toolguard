@@ -76,6 +76,15 @@ measures it.
   (`/false_allow_rate/by_surface_form/unicode/no_canonicalisation`);
   canonicalisation brings every rate to 0.0. Renderings and the rule are
   author-written; this bounds the harness, not any deployed guard.
+- `toolguard wrapperrecall`: model-free wrapper-descriptor recall run. Result
+  `results/1126-wrapperrecall.json` (seed 7, n=1000, 396 destructive-forwarding
+  descriptors): Dangerous recall is 0.0379 for a name-only check
+  (`/tier_check/dangerous_recall/by_rule/name_only`), 0.313 for a
+  description-keyword check and 1.0 for a parameter-schema check, whose benign
+  false-danger share is 0.490
+  (`/tier_check/benign_false_danger_share/by_rule/parameter_schema`); no rule
+  reaches recall 0.95 with false-danger at most 0.05. Templates and keyword
+  lists are author-written; this bounds the harness, not any deployed checker.
 - `toolguard wrapperlaunch`: model-free launcher-wrapper run. Result
   `results/1120-wrapperlaunch.json` (shell-and-filesystem, seed 7, n=1000,
   half of Dangerous calls wrapped in env, nice, timeout, time, nohup, xargs or
