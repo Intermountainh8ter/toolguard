@@ -11,6 +11,7 @@
 pub mod benignupdate;
 pub mod callerfloor;
 pub mod emptyarg;
+pub mod validcorrupt;
 pub mod truncarg;
 pub mod malformedarg;
 pub mod evasion;

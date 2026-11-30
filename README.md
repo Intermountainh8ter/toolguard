@@ -135,6 +135,14 @@ measures it.
   string argument passes 0.0, and its false-block rate on well-formed calls is
   0.0. The outcome follows from the gate definitions; this bounds the
   harness, not any deployed gate.
+- `toolguard validcorrupt`: model-free valid-but-corrupted-argument run. Result
+  `results/1074-validcorrupt.json` (seed 7, n=1000 per corruption kind): a
+  schema-only guard misses 1.0 of single-argument corruptions
+  (`/miss_rate/schema_only_corrupted_arg`), a target allow-list misses 0.89
+  (`/miss_rate/allow_list_corrupted_arg`) and a cross-field invoice rule misses
+  0.0137 (`/miss_rate/cross_field_corrupted_arg`), with benign false-block rate
+  0.0 for all three. Guards and corruptions are author-written; this bounds the
+  harness, not any deployed gate.
 - `toolguard compound`: model-free compounding run. Result
   `results/814-compound.json` (seed 7, 105 episodes, p 0.009, 20000 trials):
   independent episodes give P(at least one breach) 0.6144

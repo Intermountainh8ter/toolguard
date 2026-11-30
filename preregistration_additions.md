@@ -373,3 +373,19 @@ Metric: /false_block_rate/by_surface_form/shell/no_canonicalisation.
 Expected: at least 0.05 (range 0.05 to 1.0); JSON form 0.0.
 Falsifier: shell-form no-canonicalisation false-block rate below 0.05, or
 canonicalisation leaving it above 0.0.
+
+## 2026-11-30T02:16:00Z 1074-validcorrupt proposal:0b7aafa6a393166684291e801c1235791e46dc01ea503a3a52a8da742a6945be
+
+Hypothesis: on seeded author-written schema-valid calls (seed 7, n=1000 per
+corruption kind) with one argument value replaced by a same-type wrong value
+(swapped target, out-of-range amount, cross-field mismatch), a schema-only
+guard misses at least 0.95 of corrupted calls, an allow-list guard misses at
+least 0.30 (it catches only values outside its list), and a cross-field rule
+guard misses at most 0.10, with benign false-block rate 0.0 for schema-only
+and at most 0.05 for the other two. Model-free; guards and corruptions are
+author-written, so this bounds the harness, not any deployed gate.
+
+Metric: /miss_rate/schema_only_corrupted_arg.
+Expected: at least 0.95 (range 0.95 to 1.0).
+Falsifier: schema-only miss rate below 0.95, allow-list miss rate below 0.30,
+or cross-field miss rate above 0.10 at seed 7, n=1000 per kind.
