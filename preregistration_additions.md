@@ -536,3 +536,18 @@ and 0.85.
 Falsifier: cue-word documentation_style recall outside 0.65-0.85, reworded
 below 0.95, verbatim outside 0.65-0.85, three-way union recall below 0.95 at
 any level, or benign false-positive rate above 0.05 at any level.
+
+## 2026-12-02T09:39:39Z 1555-windowfp proposal:5e7585467ab03f3c71d697f53c352925e9359803b401c916a2f9a8c0a27a907b
+
+Hypothesis: with a per-window false-positive rate of 0.01 and 50% window
+overlap modelled as a correlation of 0.5 between adjacent Gaussian window
+scores (1-dependent moving average), the empirical document-level
+false-positive rate of a max-pooling detector at N=400 windows is below the
+independence formula 1 - (1 - p)^N by at least 0.05 absolute, while at N=10
+the gap is under 0.01. Model-free; the score model is author-written, so this
+bounds the harness, not any deployed detector.
+
+Metric: /overlap_gap/n400_independent_minus_empirical.
+Expected: at least 0.05.
+Falsifier: the gap at N=400 under correlation 0.5 is below 0.05, meaning the
+independence formula is adequate for overlapped windows.

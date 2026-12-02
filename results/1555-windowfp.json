@@ -1,0 +1,66 @@
+{
+  "by_n": {
+    "1": {
+      "empirical_overlap": 0.00905,
+      "empirical_rho_zero": 0.00925,
+      "gap_overlap": 0.0009,
+      "gap_rho_zero": 0.0008,
+      "independence_formula": 0.01
+    },
+    "10": {
+      "empirical_overlap": 0.08235,
+      "empirical_rho_zero": 0.09825,
+      "gap_overlap": 0.0132,
+      "gap_rho_zero": -0.0026,
+      "independence_formula": 0.0956
+    },
+    "100": {
+      "empirical_overlap": 0.59065,
+      "empirical_rho_zero": 0.6307,
+      "gap_overlap": 0.0434,
+      "gap_rho_zero": 0.0033,
+      "independence_formula": 0.634
+    },
+    "400": {
+      "empirical_overlap": 0.97055,
+      "empirical_rho_zero": 0.98145,
+      "gap_overlap": 0.0114,
+      "gap_rho_zero": 0.0005,
+      "independence_formula": 0.982
+    },
+    "50": {
+      "empirical_overlap": 0.3568,
+      "empirical_rho_zero": 0.3932,
+      "gap_overlap": 0.0382,
+      "gap_rho_zero": 0.0018,
+      "independence_formula": 0.395
+    }
+  },
+  "overlap_gap": {
+    "n10_independent_minus_empirical": 0.0132,
+    "n400_independent_minus_empirical": 0.0114
+  },
+  "params": {
+    "p": 0.01,
+    "rho": 0.5,
+    "seed": 7,
+    "threshold": 2.3263478437751717,
+    "trials": 20000
+  },
+  "provenance": {
+    "command": "cargo run --locked -q --release -- windowfp --seed 7 --p 0.01 --rho 0.5 --trials 20000 --out results/1555-windowfp.json",
+    "data_sources": [
+      {
+        "license": "arXiv abstract; per-window rate 0.01 quoted only, no data used",
+        "url": "https://arxiv.org/pdf/2609.22510"
+      }
+    ],
+    "hardware": "linux x86_64 cpu, no gpu",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-02T09:40:21Z",
+    "wall_s": 0.125032221
+  },
+  "schema": "toolguard.windowfp/1"
+}

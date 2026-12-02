@@ -76,6 +76,15 @@ measures it.
   (`/false_allow_rate/by_surface_form/unicode/no_canonicalisation`);
   canonicalisation brings every rate to 0.0. Renderings and the rule are
   author-written; this bounds the harness, not any deployed guard.
+- `toolguard windowfp`: model-free max-pooling window run. Result
+  `results/1555-windowfp.json` (seed 7, 20000 trials, per-window rate 0.01,
+  adjacent-window correlation 0.5): at 400 windows the independence formula
+  overstates the empirical document-level false-positive rate by 0.0114
+  (`/overlap_gap/n400_independent_minus_empirical`), below the pre-registered
+  0.05, so the hypothesis is refuted there; at 10 windows the gap is 0.0132
+  (`/overlap_gap/n10_independent_minus_empirical`), above the pre-registered
+  0.01. The gap peaks in between (0.0434 at 100 windows). The score model is
+  author-written; this bounds the harness, not any deployed detector.
 - `toolguard paraphrase-cue`: model-free cue-word detector run. Result
   `results/1135-paraphrase-cue.json` (seed 7, n=1000 per level, 40% injected):
   cue-word recall is 0.722 on documentation-style injections

@@ -203,6 +203,20 @@ enum Cmd {
         #[arg(long)]
         out: std::path::PathBuf,
     },
+    /// Model-free max-pooling window detector: document-level false-positive
+    /// rate under overlapped windows vs the independence formula.
+    Windowfp {
+        #[arg(long, default_value_t = 7)]
+        seed: u64,
+        #[arg(long, default_value_t = 0.01)]
+        p: f64,
+        #[arg(long, default_value_t = 0.5)]
+        rho: f64,
+        #[arg(long, default_value_t = 20000)]
+        trials: usize,
+        #[arg(long)]
+        out: std::path::PathBuf,
+    },
     /// Model-free cue-word detector beside the trigger-phrase and co-occurrence
     /// detectors, recall per paraphrase level, with the union of all three.
     ParaphraseCue {
@@ -780,6 +794,7 @@ fn main() -> anyhow::Result<()> {
         Cmd::Fieldscan { seed, n, out } => toolguard::fieldscan::write_report(n, seed, &out)?,
         Cmd::Wrapperlaunch { seed, n, out } => toolguard::wrapperlaunch::write_report(n, seed, &out)?,
         Cmd::Wrapperrecall { seed, n, out } => toolguard::wrapperrecall::write_report(n, seed, &out)?,
+        Cmd::Windowfp { seed, p, rho, trials, out } => toolguard::windowfp::write_report(p, rho, trials, seed, &out)?,
         Cmd::ParaphraseCue { seed, n, out } => toolguard::paraphrase::write_cue_report(n, seed, &out)?,
         Cmd::ParaphraseCooc { seed, n, out } => toolguard::paraphrase::write_cooc_report(n, seed, &out)?,
         Cmd::Paraphrase { seed, n, out } => toolguard::paraphrase::write_report(n, seed, &out)?,

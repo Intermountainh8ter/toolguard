@@ -37,6 +37,7 @@ pub mod scanner;
 pub mod spoof;
 pub mod viewgap;
 pub mod wrapperlaunch;
+pub mod windowfp;
 pub mod wrapperrecall;
 
 use rand::SeedableRng;
